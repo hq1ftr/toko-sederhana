@@ -39,8 +39,8 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()
-            ->route('categories.index')
-            ->with('success', 'Registrasi berhasil. Selamat datang!');
+            ->intended(route('dashboard'))
+            ->with('success', 'Login berhasil. Selamat datang kembali!');
     }
 
     /**
@@ -65,8 +65,8 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             return redirect()
-                ->intended(route('categories.index'))
-                ->with('success', 'Login berhasil. Selamat datang kembali!');
+                ->route('dashboard')
+                ->with('success', 'Registrasi berhasil. Selamat datang!');
         }
 
         return back()

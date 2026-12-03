@@ -7,12 +7,13 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\StockMovementController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\SaleController;
 
 // Halaman utama
-Route::get('/', function () {
-    return view('welcome');
-});
-
+Route::get('/', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
 // Authentication untuk pengguna yang belum login
 Route::middleware('guest')->group(function () {
 
@@ -53,4 +54,18 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/stock-movements', [StockMovementController::class, 'store'])
         ->name('stock-movements.store');
+
+    // Point of Sale (POS)
+    Route::get('/pos', [SaleController::class, 'index'])
+        ->name('pos.index');
+
+    Route::post('/pos/checkout', [SaleController::class, 'checkout'])
+        ->name('pos.checkout');
+
+    // Riwayat dan detail penjualan
+    Route::get('/sales', [SaleController::class, 'history'])
+        ->name('sales.index');
+
+    Route::get('/sales/{sale}', [SaleController::class, 'show'])
+        ->name('sales.show');
 });

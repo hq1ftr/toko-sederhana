@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -25,11 +26,14 @@
 
                 <ul class="navbar-nav me-auto">
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">Dashboard</a>
-                    </li>
-
+                    {{-- Menu untuk pengguna yang sudah login --}}
                     @auth
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('dashboard') }}">
+                                Dashboard
+                            </a>
+                        </li>
+
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('categories.index') }}">
                                 Kategori
@@ -47,12 +51,30 @@
                                 Supplier
                             </a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('stock-movements.index') }}">
+                                Riwayat Stok
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('pos.index') }}">
+                                Kasir (POS)
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('sales.index') }}">
+                                Penjualan
+                            </a>
+                        </li>
                     @endauth
 
                 </ul>
 
                 <ul class="navbar-nav">
 
+                    {{-- Informasi dan tombol logout untuk pengguna login --}}
                     @auth
                         <li class="nav-item">
                             <span class="nav-link text-white">
@@ -71,6 +93,7 @@
                         </li>
                     @endauth
 
+                    {{-- Menu untuk pengguna yang belum login --}}
                     @guest
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('login') }}">
