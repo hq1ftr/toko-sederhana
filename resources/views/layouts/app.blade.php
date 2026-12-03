@@ -22,17 +22,71 @@
             </button>
 
             <div class="collapse navbar-collapse" id="navbarMenu">
-                <ul class="navbar-nav ms-auto">
+
+                <ul class="navbar-nav me-auto">
+
                     <li class="nav-item">
                         <a class="nav-link" href="/">Dashboard</a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.index') }}">
-                            Kategori
-                        </a>
-                    </li>
+                    @auth
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('categories.index') }}">
+                                Kategori
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('products.index') }}">
+                                Produk
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('suppliers.index') }}">
+                                Supplier
+                            </a>
+                        </li>
+                    @endauth
+
                 </ul>
+
+                <ul class="navbar-nav">
+
+                    @auth
+                        <li class="nav-item">
+                            <span class="nav-link text-white">
+                                Halo, {{ Auth::user()->name }}
+                            </span>
+                        </li>
+
+                        <li class="nav-item">
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+
+                                <button type="submit" class="btn btn-outline-light btn-sm mt-1">
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
+                    @endauth
+
+                    @guest
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('login') }}">
+                                Login
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('register') }}">
+                                Register
+                            </a>
+                        </li>
+                    @endguest
+
+                </ul>
+
             </div>
         </div>
     </nav>
